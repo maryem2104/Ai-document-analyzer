@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>AI Document Analyzer</title>
+
+<style>
+body{
+margin:0;
+font-family:"Segoe UI", Arial, sans-serif;
+
+background:linear-gradient(160deg,#0A1F44 0%,#1B3E87 50%,#2F6FED 100%);
+
+color:#1A2B49;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:white;
+box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#2F6FED;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:90px 20px 70px 20px;
+animation:fadeUp 1s ease;
+}
+
+.hero h1{
+font-size:52px;
+margin-bottom:18px;
+color:white;
+font-weight:700;
+}
+
+.hero span{
+color:#4DA3FF;
+}
+
+.hero p{
+font-size:20px;
+color:#DCE6FF;
+max-width:720px;
+margin:auto;
+line-height:1.7;
+}
+
+/* FEATURES */
+
+.features{
+display:flex;
+justify-content:center;
+gap:35px;
+margin-top:60px;
+flex-wrap:wrap;
+}
+
+.feature{
+background:#F8FAFF;
+padding:28px;
+width:270px;
+border-radius:14px;
+box-shadow:0 12px 28px rgba(0,0,0,0.12);
+text-align:center;
+transition:0.25s;
+}
+
+.feature:hover{
+transform:translateY(-8px);
+box-shadow:0 18px 40px rgba(0,0,0,0.18);
+}
+
+.feature h3{
+margin-bottom:12px;
+color:#2F6FED;
+font-size:20px;
+}
+
+.feature p{
+color:#4A5A7A;
+line-height:1.5;
+}
+
+/* UPLOAD (GLASS) */
+
+.upload{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+width:620px;
+margin:70px auto;
+padding:45px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.18);
+text-align:center;
+color:white;
+}
+
+/* HIDE FILE INPUT */
+
+#file{
+display:none;
+}
+
+/* UPLOAD BUTTON */
+
+.upload-btn{
+display:inline-block;
+background:#2F6FED;
+color:white;
+padding:13px 26px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+margin-top:10px;
+transition:0.2s;
+}
+
+.upload-btn:hover{
+background:#1E4EC9;
+}
+
+/* BUTTON */
+
+button{
+background:#2F6FED;
+color:white;
+border:none;
+padding:13px 30px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+margin-top:15px;
+transition:0.2s;
+}
+
+button:hover{
+background:#1E4EC9;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+/* CARDS (GLASS) */
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:28px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,0.18);
+color:white;
+}
+
+.card h3{
+color:#9CC3FF;
+margin-bottom:12px;
+}
+
+.card p,
+.card li{
+color:#E6ECFF;
+}
+
+/* CHAT */
+
+.chat{
+height:220px;
+overflow:auto;
+border:1px solid rgba(255,255,255,0.25);
+padding:12px;
+margin-bottom:10px;
+border-radius:10px;
+background:rgba(255,255,255,0.06);
+color:white;
+}
+
+/* INPUT */
+
+input[type="text"]{
+padding:11px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,0.25);
+width:65%;
+background:rgba(255,255,255,0.08);
+color:white;
+}
+
+/* LOADER */
+
+.loader{
+border:5px solid rgba(255,255,255,0.25);
+border-top:5px solid #4DA3FF;
+border-radius:50%;
+width:30px;
+height:30px;
+animation:spin 1s linear infinite;
+margin:auto;
+display:none;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+@keyframes fadeUp{
+0%{
+opacity:0;
+transform:translateY(20px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">AI Analyzer</div>
+</div>
+
+
+<div class="hero">
+
+<h1>Analyze Documents with <span>Artificial Intelligence</span></h1>
+
+<p>
+Upload your PDF documents and let AI instantly generate summaries,
+create quizzes automatically, and answer your questions based on the content.
+Save hours of reading and extract knowledge faster.
+</p>
+
+</div>
+
+
+<div class="features">
+
+<div class="feature">
+<h3>AI Summaries</h3>
+<p>Automatically generate concise summaries from long documents.</p>
+</div>
+
+<div class="feature">
+<h3>Quiz Generator</h3>
+<p>Create learning quizzes automatically from your documents.</p>
+</div>
+
+<div class="feature">
+<h3>AI Chat</h3>
+<p>Ask questions and get answers directly from your document content.</p>
+</div>
+
+</div>
+
+
+<div class="upload">
+
+<h3>Upload your document</h3>
+
+<label for="file" class="upload-btn">
+Choose PDF
+</label>
+
+<input type="file" id="file">
+
+<br>
+
+<button onclick="analyze()">Analyze Document</button>
+
+<div class="loader" id="loader"></div>
+
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Summary</h3>
+
+<p id="summary">
+Your AI summary will appear here.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Quiz</h3>
+
+<ul id="quiz">
+<li>Quiz will appear here</li>
+</ul>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+<div class="card" style="width:70%;margin:auto;margin-top:40px">
+
+<h3>Chat with document</h3>
+
+<div class="chat" id="chat"></div>
+
+<input type="text" id="question" placeholder="Ask a question...">
+
+<button onclick="ask()">Ask</button>
+
+</div>
+
+
+<script>
+
+async function analyze(){
+
+let file = document.getElementById("file").files[0]
+
+if(!file){
+alert("Please upload a PDF first")
+return
+}
+
+document.getElementById("loader").style.display="block"
+
+let formData = new FormData()
+formData.append("file", file)
+
+try{
+
+let res = await fetch("/upload",{
+method:"POST",
+body:formData
+})
+
+let data = await res.json()
+
+document.getElementById("loader").style.display="none"
+
+document.getElementById("summary").innerText = data.summary
+
+let quizElement = document.getElementById("quiz")
+quizElement.innerHTML = ""
+
+let questions = data.quiz.split("\n")
+
+questions.forEach(q=>{
+if(q.trim() !== ""){
+quizElement.innerHTML += "<li>"+q+"</li>"
+}
+})
+
+}catch(err){
+
+document.getElementById("loader").style.display="none"
+
+document.getElementById("summary").innerText = "Server error"
+
+console.log(err)
+
+}
+
+}
+
+
+async function ask(){
+
+let question = document.getElementById("question").value
+
+if(!question){
+return
+}
+
+let chat = document.getElementById("chat")
+
+chat.innerHTML += "<p><b>You:</b> "+question+"</p>"
+
+let res = await fetch("/ask",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({question:question})
+})
+
+let data = await res.json()
+
+chat.innerHTML += "<p><b>AI:</b> "+data.answer+"</p>"
+
+document.getElementById("question").value=""
+
+}
+
+</script>
+
+</body>
+</html>
